@@ -7,9 +7,10 @@ n,m,H,g=d['name'],d['mood'],d['history'],d['message']
 w={x.lower()for x in W(g)if len(x)>2}
 r=[]
 for h in H:
- if h[0]=='u'and w&{x.lower()for x in W(h[6:])if len(x)>2}:
-  for x in W(h[6:]):
-   if x[0].isupper()and x!='I'and x not in r:r.append(x)
+ t=W(h[6:])
+ if h[0]=='u'and w&{x.lower()for x in t if len(x)>2}:
+  for x in t:
+   if x[0].isupper()and x!='I'and x not in r:r+=[x]
 R=[];c='';s=[]
 for x in W(g):
  if x[0].isupper()and x!='I'and x not in s:
